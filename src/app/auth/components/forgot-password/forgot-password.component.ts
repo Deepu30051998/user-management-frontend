@@ -1,45 +1,30 @@
-import { Component } from '@angular/core';
-import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { RouterModule } from '@angular/router';
-import { NgIf } from '@angular/common';
-import { AuthService } from '../../services/auth.service';
+import { Component, signal } from '@angular/core';
+import { email, required, form, FormField } from '@angular/forms/signals';
+
+interface ForgotPasswordData {
+  email: string;
+}
 
 @Component({
   selector: 'app-forgot-password',
   standalone: true,
-  imports: [ReactiveFormsModule, RouterModule, NgIf],
+  imports: [FormField],
   templateUrl: './forgot-password.component.html',
-  styleUrl: './forgot-password.component.css',
+  styleUrl: './forgot-password.component.scss',
 })
+
 export class ForgotPasswordComponent {
-  forgotPasswordForm: FormGroup;
   isLoading = false;
   isSubmitted = false;
+  forgotPasswordModel = signal<ForgotPasswordData>({
+    email: ''
+  });
 
-  constructor(
-    private fb: FormBuilder,
-    private authService: AuthService
-  ) {
-    this.forgotPasswordForm = this.fb.group({
-      email: ['', [Validators.required, Validators.email]],
-    });
-  }
+  forgotPasswordForm = form(this.forgotPasswordModel, (schemaPath) => {
+    required(schemaPath.email);
+    email(schemaPath.email);
+  });
 
-  /**
-   * Sends a password reset link to the provided email.
-   * TODO: Call the real reset-password API endpoint.
-   * TODO: Show confirmation message after submission.
-   */
   sendResetLink(): void {
-    if (this.forgotPasswordForm.invalid) return;
-
-    this.isLoading = true;
-    const { email } = this.forgotPasswordForm.value;
-
-    // TODO: implement authService.forgotPassword(email) call
-    // this.authService.forgotPassword(email).subscribe({ ... });
-
-    this.isLoading = false;
-    this.isSubmitted = true;
   }
 }
