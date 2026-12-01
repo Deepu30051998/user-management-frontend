@@ -1,26 +1,27 @@
 import { Routes } from '@angular/router';
+import { LoginComponent } from './components/login/login.component';
+import { RegisterComponent } from './components/register/register.component';
+import { ForgotPasswordComponent } from './components/forgot-password/forgot-password.component';
 
 export const authRoutes: Routes = [
   {
     path: 'login',
-    loadComponent: () =>
-      import('./components/login/login.component').then((m) => m.LoginComponent),
+    component: LoginComponent,
+    title: 'Login Page'
   },
   {
     path: 'register',
-    loadComponent: () =>
-      import('./components/register/register.component').then((m) => m.RegisterComponent),
+    component: RegisterComponent,
+    title: 'Register Account'    
   },
   {
     path: 'forgot-password',
-    loadComponent: () =>
-      import('./components/forgot-password/forgot-password.component').then(
-        (m) => m.ForgotPasswordComponent
-      ),
+    component: ForgotPasswordComponent,
+    title: 'Forgot Password'
   },
   {
     path: '',
     redirectTo: 'login',
     pathMatch: 'full',
-  },
+  }
 ];
