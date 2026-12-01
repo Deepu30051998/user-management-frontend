@@ -1,5 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { FormField, email, form, required } from '@angular/forms/signals';
+import { RouterLink, RouterOutlet } from '@angular/router';
 
 interface UserData {
   email: string;
@@ -11,10 +12,11 @@ interface UserData {
 @Component({
   selector: 'app-register',
   standalone: true,
-  imports: [FormField],
+  imports: [FormField,RouterLink],
   templateUrl: './register.component.html',
   styleUrl: './register.component.scss',
 })
+
 export class RegisterComponent {
   isLoading = false;
   userFormModel = signal<UserData>({
@@ -31,7 +33,7 @@ export class RegisterComponent {
     required(schemaPath.password);
     required(schemaPath.confirmPassword);
   });
-  
+
   register() {
   }
 }
