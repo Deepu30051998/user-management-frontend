@@ -9,5 +9,9 @@ export const routes: Routes = [
     path: '',
     redirectTo: 'auth/login',
     pathMatch: 'full',
-  }  
+  },
+  {
+    path: 'home',
+    loadChildren: () => import('./home/home.routes').then((m) => m.homeRoutes),
+  }
 ];
