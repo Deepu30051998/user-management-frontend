@@ -4,7 +4,7 @@ import { RouterLink, Router } from '@angular/router';
 import { AuthService } from '../../service/auth/auth.service';
 
 interface LoginData {
-  email: string;
+  phoneNumber: string;
   password: string;
 }
 @Component({
@@ -23,13 +23,12 @@ export class LoginComponent {
   private router = inject(Router);
 
   loginModel = signal<LoginData>({
-    email: '',
+    phoneNumber: '',
     password: '',
   });
 
   loginForm = form(this.loginModel, (schemaPath) => {
-    required(schemaPath.email);
-    email(schemaPath.email);
+    required(schemaPath.phoneNumber);
     required(schemaPath.password);
   });
 
@@ -37,13 +36,13 @@ export class LoginComponent {
     event.preventDefault();
     const credentials = this.loginModel();
     if (credentials) {
-      console.log(credentials)
-      this.authService.loginUser(credentials).subscribe((res)=>{
-        
+      this.authService.loginUser(credentials).subscribe((res) => {        
+        if (res) {
+          this.router.navigate(['/home']);
+        } else {
+          this.router.navigate(['/auth/forgot-password']);
+        }
       })
-      this.router.navigate(['/auth/forgot-password']);
-    } else {
-      this.router.navigate(['/home']);
     }
   }
 }

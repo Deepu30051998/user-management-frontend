@@ -14,7 +14,7 @@ export class DataGatewayService {
       }
 
       loginUser(user: LoginRequest): Observable<LoginResponse> {
-            return this.apiService.sendPostRequest<LoginResponse>(Routes.userLogin, user);
+            return this.apiService.sendPostRequest<LoginResponse>(Routes.userLogin, user)
       }
 
 }
