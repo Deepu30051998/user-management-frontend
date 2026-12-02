@@ -1,6 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { email, form, FormField, required } from '@angular/forms/signals';
-import { RouterLink ,Router} from '@angular/router';
+import { RouterLink, Router } from '@angular/router';
+import { AuthService } from '../../service/auth/auth.service';
 
 interface LoginData {
   email: string;
@@ -15,6 +16,10 @@ interface LoginData {
 })
 
 export class LoginComponent {
+  constructor(private authService: AuthService) {
+
+  }
+
   private router = inject(Router);
 
   loginModel = signal<LoginData>({
@@ -31,11 +36,14 @@ export class LoginComponent {
   onSubmit(event: Event) {
     event.preventDefault();
     const credentials = this.loginModel();
-    if (credentials.email != "deepakpaldev67@gmail.com" && credentials.password != "123456") {
+    if (credentials) {
+      console.log(credentials)
+      this.authService.loginUser(credentials).subscribe((res)=>{
+        
+      })
       this.router.navigate(['/auth/forgot-password']);
     } else {
-
+      this.router.navigate(['/home']);
     }
   }
 }
-   
