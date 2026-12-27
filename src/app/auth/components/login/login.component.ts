@@ -1,10 +1,11 @@
-import { Component, inject, signal } from '@angular/core';
-import { email, form, FormField, required } from '@angular/forms/signals';
+import { Component, signal } from '@angular/core';
+import { form, FormField, required } from '@angular/forms/signals';
 import { RouterLink, Router } from '@angular/router';
 import { AuthService } from '../../service/auth/auth.service';
+import { ToastrService } from '@openng/ngx-toastr';
 
 interface LoginData {
-  email: string;
+  phoneNumber: string;
   password: string;
 }
 @Component({
@@ -16,20 +17,16 @@ interface LoginData {
 })
 
 export class LoginComponent {
-  constructor(private authService: AuthService) {
-
+  constructor(private router: Router, private authService: AuthService, private toastr: ToastrService) {
   }
 
-  private router = inject(Router);
-
   loginModel = signal<LoginData>({
-    email: '',
+    phoneNumber: '',
     password: '',
   });
 
   loginForm = form(this.loginModel, (schemaPath) => {
-    required(schemaPath.email);
-    email(schemaPath.email);
+    required(schemaPath.phoneNumber);
     required(schemaPath.password);
   });
 
@@ -37,13 +34,16 @@ export class LoginComponent {
     event.preventDefault();
     const credentials = this.loginModel();
     if (credentials) {
-      console.log(credentials)
-      this.authService.loginUser(credentials).subscribe((res)=>{
-        
+      this.authService.loginUser(credentials).subscribe({
+        next: (response) => {
+          if (response) {
+            this.router.navigate(['/home']);
+          }
+        },
+        error: (error) => {
+          this.toastr.error('Login failed. Please check your credentials and try again.', 'Error');
+        }
       })
-      this.router.navigate(['/auth/forgot-password']);
-    } else {
-      this.router.navigate(['/home']);
     }
   }
 }

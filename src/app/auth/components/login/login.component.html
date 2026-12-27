@@ -2,14 +2,15 @@
   <h2>Log In</h2>
   <form (submit)="onSubmit($event)">
     <label>
-      Email:
-      <input type="email" [formField]="loginForm.email" />
+      Phone Number:
+      <input type="text" [formField]="loginForm.phoneNumber" />
     </label>
 
     <label>
       Password:
       <input type="password" [formField]="loginForm.password" />
-    </label>
+    </label> 
+    <a routerLink="/auth/forgot-password">Forgot Your Password?</a>
     <button type="submit">Log In</button>
   </form>
   <p>
