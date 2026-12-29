@@ -1,6 +1,6 @@
 import { Component, signal } from '@angular/core';
-import { FormField, email, form, required } from '@angular/forms/signals';
-import { RouterLink , Router } from '@angular/router';
+import { FormField, email, form, required, validate } from '@angular/forms/signals';
+import { RouterLink, Router } from '@angular/router';
 import { UserService } from '../../service/user/user.service';
 import { UserRequestModel } from '../../models/user.model';
 
@@ -14,10 +14,9 @@ import { UserRequestModel } from '../../models/user.model';
 
 export class RegisterComponent {
 
-  constructor(private router: Router,private userService: UserService) {
+  constructor(private router: Router, private userService: UserService) {
   }
 
-  isLoading = false;
   userFormModel = signal<UserRequestModel>({
     email: '',
     password: '',
@@ -28,11 +27,26 @@ export class RegisterComponent {
 
   registerForm = form(this.userFormModel, (schemaPath) => {
     required(schemaPath.name);
+
     required(schemaPath.email);
     email(schemaPath.email);
+
     required(schemaPath.phoneNumber);
-    required(schemaPath.password);
+
+    required(schemaPath.password);    
     required(schemaPath.confirmPassword);
+    required(schemaPath.confirmPassword)
+    validate(schemaPath.confirmPassword, (context) => {
+      const password = context.value();
+      const confirmPassword = context.valueOf(schemaPath.password);
+      if (password !== confirmPassword) {
+        return {
+          kind: 'passwordMismatch',
+          message: 'Password does not match'
+        };
+      }
+      return null;
+    });
   });
 
   register(event: Event) {
