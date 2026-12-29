@@ -15,10 +15,13 @@
 
     <label>Confirm Password</label>
     <input type="password" [formField]="registerForm.confirmPassword" />
-
-    <button type="submit" [disabled]="isLoading">
-      Create Account
-    </button>
+    
+    @if (registerForm.confirmPassword().touched() && registerForm.confirmPassword().invalid()) {
+      <p class="error">
+        {{ registerForm.confirmPassword().errors()[0].message }}
+      </p>
+    }
+    <button type="submit" [disabled]="registerForm().invalid()">Create Account</button>
   </form>
   <p>
     Already have an account?

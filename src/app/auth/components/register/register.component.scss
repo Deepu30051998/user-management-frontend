@@ -1,6 +1,6 @@
-
-h2 , p{
-   text-align: center;
+h2,
+p {
+  text-align: center;
 }
 
 form {
@@ -9,8 +9,8 @@ form {
   gap: 1rem;
   max-width: 400px;
   padding: 1rem;
-  font-family: Inter, system-ui, -apple-system, sans-serif; 
-  margin:auto 
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  margin: auto
 }
 
 label {
@@ -30,4 +30,11 @@ input {
 p {
   margin: 0.5rem 0;
   color: #666;
+}
+
+.error {
+  color: red;
+  margin: 0;
+  padding: 0;
+  text-align: left;
 }
