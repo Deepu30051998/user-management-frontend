@@ -1,4 +1,7 @@
-<body style="display: flex;">
-    <app-side-navbar></app-side-navbar>
+<body style="display: flex">
+  <app-side-navbar></app-side-navbar>
+  <div style="display: flex; flex-direction: column; width: 100%">
     <app-header [user]="user"></app-header>
+    <router-outlet></router-outlet>
+  </div>
 </body>

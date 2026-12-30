@@ -3,32 +3,31 @@
 
   <div class="sidebar-brand">
     <i class="ri-stack-line"></i>
-    <span>ManageHub</span>
+    <span>Manage User</span>
   </div>
 
-  <div class="menu-label">MENU</div>
-
   <nav class="sidebar-menu">
-    <a >
+
+    <a routerLink="dashboard" routerLinkActive="active">
       <i class="ri-dashboard-line"></i>
       <span>Dashboard</span>
     </a>
-    <a >
+
+    <a routerLink="users" routerLinkActive="active">
       <i class="ri-group-line"></i>
       <span>Users</span>
     </a>
-    <a>
-      <i class="ri-settings-3-line"></i>
-      <span>Settings</span>
+
+    <a routerLink="/roles" routerLinkActive="active">
+      <i class="ri-shield-user-line"></i>
+      <span>Roles & Permissions</span>
     </a>
-    <a >
-      <i class="ri-customer-service-2-line"></i>
-      <span>Support</span>
+
+    <a routerLink="/authentication" routerLinkActive="active">
+      <i class="ri-lock-password-line"></i>
+      <span>Authentication</span>
     </a>
+
   </nav>
-  <div class="sidebar-footer">
-    <i class="ri-logout-box-r-line"></i>
-    <span>Logout</span>
-  </div>
 
 </aside>
