@@ -18,10 +18,5 @@ export const authRoutes: Routes = [
     path: 'forgot-password',
     component: ForgotPasswordComponent,
     title: 'Forgot Password'
-  },
-  {
-    path: '',
-    redirectTo: 'login',
-    pathMatch: 'full',
   }
 ];
