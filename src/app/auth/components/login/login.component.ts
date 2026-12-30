@@ -37,6 +37,7 @@ export class LoginComponent {
       this.authService.loginUser(credentials).subscribe({
         next: (response) => {
           if (response) {
+            this.authService.setUser(response.user);
             this.router.navigate(['/home']);
           }
         },

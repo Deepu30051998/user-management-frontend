@@ -1,0 +1,114 @@
+
+:host {
+  display: block;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.navbar {
+  height: 72px;
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.navbar-left,
+.navbar-right,
+.brand,
+.profile {
+  display: flex;
+  align-items: center;
+}
+
+.navbar-left {
+  gap: 40px;
+}
+
+.page-title h2 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0;
+}
+
+.navbar-right {
+  gap: 22px;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+
+  input {
+    border: none;
+    outline: none;
+    background: transparent;
+    width: 150px;
+  }
+}
+
+.icon-btn {
+  position: relative;
+  border: none;
+  background: transparent;
+  font-size: 21px;
+  cursor: pointer;
+  color: #4b5563;
+}
+
+.profile {
+  gap: 10px;
+  cursor: pointer;
+
+  img {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+}
+
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+
+  .user-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: #111827;
+  }
+
+  .user-email {
+    font-size: 11px;
+    color: #6b7280;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0 14px;
+  }
+
+  .navbar-left {
+    gap: 12px;
+  }
+
+  .page-title,
+  .search-box,
+  .profile-info {
+    display: none;
+  }
+
+  .navbar-right {
+    gap: 16px;
+  }
+}
